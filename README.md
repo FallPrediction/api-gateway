@@ -301,10 +301,9 @@ func NewResponseWriter(w http.ResponseWriter) *ResponseWriter {
 取得 request 的 JWT，然後使用 app key（即 JWT secret）驗證簽名。
 
 根據取得的 claim 決定處理動作：
-1. 解析 JWT 失敗，JWT 缺失、驗證不通過或沒有過期時間，回傳 401
-2. JWT 過期，回傳 403
-3. JWT scope 與 upstream 服務不合，回傳 403
-4. JWT 驗證成功，在 request header 設定 UserId、Email、Scope 然後通過此 middleware，讓 upstream 不用重複解析 JWT
+1. 解析 JWT 失敗，JWT 缺失、驗證不通過、過期或沒有過期時間，回傳 401
+2. JWT scope 與 upstream 服務不合，回傳 403
+3. JWT 驗證成功，在 request header 設定 UserId、Email、Scope 然後通過此 middleware，讓 upstream 不用重複解析 JWT
 ```go
 func (m *Authenticate) Handle() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

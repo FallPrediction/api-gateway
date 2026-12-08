@@ -44,7 +44,7 @@ func (m *Authenticate) Handle() http.Handler {
 		if u != nil && u.Auth {
 			userClaim, err := m.getUserClaim(r)
 			if errors.Is(err, jwt.ErrTokenExpired) {
-				response.JSONResponse(w, http.StatusForbidden, map[string]string{}, map[string]string{
+				response.JSONResponse(w, http.StatusUnauthorized, map[string]string{}, map[string]string{
 					"msg": "Token expired",
 				})
 				return

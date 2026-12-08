@@ -73,7 +73,7 @@ func TestAuthenticate_Handle(t *testing.T) {
 				req.Header.Set("authorization", "Bearer "+token)
 				return req
 			}(),
-			http.StatusForbidden,
+			http.StatusUnauthorized,
 			"Token expired",
 		},
 		{
